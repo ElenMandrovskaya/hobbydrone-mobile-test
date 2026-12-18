@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="robots" content="noindex,nofollow">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#ffffff">
 <title>HobbyDrone.cz</title>
 <style>
@@ -559,6 +559,24 @@ details[open]>.mrow .ic.dn{transform:rotate(-90deg)}
 .grid>.pc,.hs .pc{min-width:0}
 .pc .pr{flex-wrap:wrap}
 .pc .pp{margin-left:auto}
+/* v9: 4 benefits in one row */
+.bens2{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;overflow:visible!important;padding:10px 12px 0!important}
+.ben2{flex:none!important;min-width:0;flex-direction:column;justify-content:flex-start;gap:5px!important;text-align:center;padding:8px 3px 7px!important;border-radius:11px!important}
+.ben2 img{width:26px!important;height:26px!important}
+.ben2 b{font-size:10.5px!important;line-height:1.2!important;font-weight:600;overflow-wrap:anywhere}
+.ben2>div{min-width:0}
+/* v9: full-screen on any touch device (no phone frame), Safari-safe height */
+@media (hover:none) and (pointer:coarse),(max-width:560px){
+  .stage{padding:0!important;display:block!important;min-height:0}
+  .guide,.notch{display:none!important}
+  .device{position:fixed;left:0;right:0;top:0;bottom:0;width:100%!important;max-width:560px;margin:0 auto;height:auto!important;border-radius:0!important;padding:0!important;box-shadow:none!important;background:#fff}
+  .screen{border-radius:0!important}
+}
+/* older iOS without aspect-ratio */
+@supports not (aspect-ratio:1/1){
+  .pc .im{height:0!important;padding-bottom:100%;display:block!important}
+  .pc .im img{position:absolute;left:6%;top:6%;width:88%!important;height:88%!important}
+}
 .proto,.guide{display:none!important}
 </style>
 </head>
