@@ -826,6 +826,18 @@ R.home = function(){
   view.innerHTML = out;
   setNav(0);
   var ban = $('#ban');
+  clearInterval(window.BANT);
+  if (ban) {
+    var bpause = 0;
+    ['touchstart','pointerdown','wheel'].forEach(function(ev){ ban.addEventListener(ev, function(){ bpause = Date.now() + 12000; }, {passive:true}); });
+    window.BANT = setInterval(function(){
+      var b = document.getElementById('ban');
+      if (!b || !b.isConnected) { clearInterval(window.BANT); return; }
+      if (Date.now() < bpause || document.hidden || (location.hash && location.hash !== '#/')) return;
+      var w = b.firstChild.offsetWidth + 10, n = b.children.length, i = Math.round(b.scrollLeft / w) + 1;
+      b.scrollTo({left: i >= n ? 0 : i * w, behavior: 'smooth'});
+    }, 5000);
+  }
   if (ban) ban.addEventListener('scroll', function(){ var i = Math.round(ban.scrollLeft / (ban.firstChild.offsetWidth + 10)); $$('#bandots i').forEach(function(d, k){ d.className = k === i ? 'on' : ''; }); }, {passive:true});
 };
 var INFO = [['truck','Shipping and payments','#/help'],['gift','Loyalty Program','/loyalty-program/'],['partner','For Partners','/for-partners/'],['store','About us','/about-us/'],['phone','Contacts','/contacts/'],['star','Store rating','/store-rating/'],['shield','Warranty claims','/warranty-claims-procedure/'],['doc','Terms and conditions','/commercial-terms-and-conditions/']];
