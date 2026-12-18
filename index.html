@@ -577,6 +577,15 @@ details[open]>.mrow .ic.dn{transform:rotate(-90deg)}
   .pc .im{height:0!important;padding-bottom:100%;display:block!important}
   .pc .im img{position:absolute;left:6%;top:6%;width:88%!important;height:88%!important}
 }
+/* v10: discount as a yellow strip under the photo */
+.dstrip{display:flex;align-items:center;justify-content:center;gap:7px;width:88%;margin:8px auto 0;padding:3px 6px;background:#f8d55b;color:#2b1c00;font-size:11.5px;line-height:1.25;border-radius:4px;white-space:nowrap}
+.dstrip s{font-weight:700;color:#2b1c00;opacity:1}
+.dstrip b{font-weight:600;font-size:11.5px}
+.pc{height:100%}
+.pc .pr{margin-top:auto!important;padding-top:2px}
+.pc .nm{margin-top:8px}
+.dstrip+.nm{margin-top:6px}
+.pc .pp s{display:none!important}
 .proto,.guide{display:none!important}
 </style>
 </head>
@@ -727,10 +736,10 @@ function search(q, lim){
 
 /* ---------- pieces ---------- */
 function flags(p, max){
-  if (!(p.f && p.f.length) && !pct(p)) return '';
+  if (!(p.f && p.f.length)) return '';
   var f = p.f || [], eu = f.filter(function(x){ return /eu brand/i.test(x[0]); }), rest = f.filter(function(x){ return !/eu brand/i.test(x[0]); }), d = pct(p);
   return '<div class="flg">' + rest.slice(0, max || 2).map(function(x){ return '<span style="background:' + (x[1] || '#888') + (/^#?(ffd|fff|fe|ffe)/i.test(x[1] || '') ? ';color:#2b1c00' : '') + '">' + esc(x[0]) + '</span>'; }).join('') +
-    '</div>' + ((d || eu.length) ? '<div class="pbd">' + (d ? '<em class="dsc">' + (p.o ? '<small>' + oldP(p) + '</small>' : '') + d.replace('%', ' %') + '</em>' : '') + (eu.length ? '<span class="eub">EU<br>Brand</span>' : '') + '</div>' : '');
+    '</div>' + (eu.length ? '<div class="pbd">' + (eu.length ? '<span class="eub">EU<br>Brand</span>' : '') + '</div>' : '');
 }
 function stk(p, long){
   var s = stock(p), t = p.a || '';
@@ -742,6 +751,7 @@ function card(id){
   var p = P[id]; if (!p) return '';
   var ok = canBuy(p), d = pct(p);
   return '<div class="pc"><a class="im" href="#/p/' + id + '"><img loading="lazy" src="' + img(p.i) + '" alt="">' + flags(p) + '</a>' + favBtn(id) + cmpBtn(id) +
+    (d ? '<div class="dstrip">' + (p.o ? '<s>' + oldP(p) + '</s>' : '') + '<b>' + d.replace('%', ' %') + '</b></div>' : '') +
     '<a class="nm" href="#/p/' + id + '">' + esc(p.n) + '</a>' +
     '<div class="pr">' + stk(p) + '<div class="pp">' + (p.o ? '<s>' + oldP(p) + '</s>' : '') + '<b>' + money(p.p) + '</b></div></div>' +
     '<button class="add" data-add="' + id + '"' + (ok ? '' : ' disabled') + ' aria-label="Add to cart">' + svg('cartplus') + '<span>Add to cart</span></button></div>';
